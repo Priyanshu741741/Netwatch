@@ -1,0 +1,56 @@
+monitors:
+  interval_seconds: 5
+  alert_threshold_ms: 200
+  packet_loss_threshold_pct: 10
+
+hosts:
+  - name: Google DNS Primary
+    address: 8.8.8.8
+    group: dns
+    critical: true
+
+  - name: Google DNS Secondary
+    address: 8.8.4.4
+    group: dns
+    critical: true
+
+  - name: Cloudflare DNS
+    address: 1.1.1.1
+    group: dns
+    critical: false
+
+  - name: OpenDNS
+    address: 208.67.222.222
+    group: dns
+    critical: false
+
+  - name: Google Public
+    address: google.com
+    group: web
+    critical: true
+
+  - name: GitHub
+    address: github.com
+    group: web
+    critical: false
+
+  - name: Default Gateway
+    address: 192.168.1.1
+    group: infra
+    critical: true
+
+topology:
+  - source: 192.168.1.100
+    destination: 8.8.8.8
+    hops: 15
+
+alerts:
+  email:
+    enabled: false
+    smtp_host: smtp.example.com
+    smtp_port: 587
+    from: noc@example.com
+    to: oncall@example.com
+  log:
+    enabled: true
+    path: logs/alerts.log
